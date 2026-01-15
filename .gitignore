@@ -5,3 +5,17 @@ Starcraft.zip
 starcraft.zip
 starcraft
 userGamePreference.json
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Test results
+TestResults/
+*.trx
+
+# .NET
+*.log
+.env*

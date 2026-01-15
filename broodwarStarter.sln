@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared", "Shared\Shared.csp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Web", "Web\Web.csproj", "{8707D1C9-8468-4862-8093-2D5CD43BCB63}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared.Tests", "Shared.Tests\Shared.Tests.csproj", "{45983F10-D860-41CB-9E29-1EBE0095C434}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,6 +43,18 @@ Global
 		{8707D1C9-8468-4862-8093-2D5CD43BCB63}.Release|x64.Build.0 = Release|Any CPU
 		{8707D1C9-8468-4862-8093-2D5CD43BCB63}.Release|x86.ActiveCfg = Release|Any CPU
 		{8707D1C9-8468-4862-8093-2D5CD43BCB63}.Release|x86.Build.0 = Release|Any CPU
+		{45983F10-D860-41CB-9E29-1EBE0095C434}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{45983F10-D860-41CB-9E29-1EBE0095C434}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{45983F10-D860-41CB-9E29-1EBE0095C434}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{45983F10-D860-41CB-9E29-1EBE0095C434}.Debug|x64.Build.0 = Debug|Any CPU
+		{45983F10-D860-41CB-9E29-1EBE0095C434}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{45983F10-D860-41CB-9E29-1EBE0095C434}.Debug|x86.Build.0 = Debug|Any CPU
+		{45983F10-D860-41CB-9E29-1EBE0095C434}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{45983F10-D860-41CB-9E29-1EBE0095C434}.Release|Any CPU.Build.0 = Release|Any CPU
+		{45983F10-D860-41CB-9E29-1EBE0095C434}.Release|x64.ActiveCfg = Release|Any CPU
+		{45983F10-D860-41CB-9E29-1EBE0095C434}.Release|x64.Build.0 = Release|Any CPU
+		{45983F10-D860-41CB-9E29-1EBE0095C434}.Release|x86.ActiveCfg = Release|Any CPU
+		{45983F10-D860-41CB-9E29-1EBE0095C434}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
