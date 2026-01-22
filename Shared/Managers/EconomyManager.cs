@@ -21,6 +21,10 @@ public class EconomyManager : IEconomyManager
     // Frame tracking for periodic updates
     private int _lastReassignFrame = 0;
 
+    // Track last train command frame per command center to avoid latency issues
+    private readonly Dictionary<int, int> _lastTrainCommandFrame = new();
+    private const int TrainCommandCooldown = 24; // ~1 second cooldown between train commands
+
     public int TotalWorkerCount => _workerAssignments.Count;
 
     public void Initialize(Game game)
@@ -121,6 +125,7 @@ public class EconomyManager : IEconomyManager
     {
         _workerAssignments.Clear();
         _bases.Clear();
+        _lastTrainCommandFrame.Clear();
     }
 
     public void AssignIdleWorker(Unit worker)
@@ -249,22 +254,58 @@ public class EconomyManager : IEconomyManager
     {
         if (_game == null || _self == null) return false;
 
-        // Check if we need more workers
-        var targetWorkers = CalculateTargetWorkerCount();
-        if (TotalWorkerCount >= targetWorkers) return false;
+        var currentFrame = _game.GetFrameCount();
 
-        // Check resources
+        // Check if we need more workers - ALWAYS train up to at least 16 workers
+        var targetWorkers = CalculateTargetWorkerCount();
+        var minWorkers = 16; // Always want at least 16 workers for one base
+        var actualTarget = Math.Max(targetWorkers, minWorkers);
+
+        if (TotalWorkerCount >= actualTarget) return false;
+
+        // Check resources (keep small reserve for buildings)
         if (_self.Minerals() < 50) return false;
 
-        // Find command center to produce from
+        // Check supply - need at least 1 supply (2 BWAPI units) for an SCV
+        var supplyRemaining = _self.SupplyTotal() - _self.SupplyUsed();
+        if (supplyRemaining < 2) return false;
+
+        // Determine worker type based on race
+        var race = _self.GetRace();
+        UnitType workerType;
+        if (race == Race.Terran)
+            workerType = UnitType.Terran_SCV;
+        else if (race == Race.Protoss)
+            workerType = UnitType.Protoss_Probe;
+        else
+            workerType = UnitType.Zerg_Drone;
+
+        // Find resource depot to produce from - works for any race
         foreach (var unit in _self.GetUnits())
         {
-            if (!unit.IsResourceDepot()) continue;
+            // Use IsResourceDepot to work with any race (CC, Nexus, Hatchery)
+            if (!unit.GetUnitType().IsResourceDepot()) continue;
+            if (!unit.IsCompleted()) continue;
             if (unit.IsTraining()) continue; // Already training something
 
-            // Queue SCV (Terran worker)
-            unit.Train(UnitType.Terran_SCV);
-            return true;
+            var unitId = unit.GetID();
+
+            // Debug: Check if we can train
+            var canTrain = unit.CanTrain(workerType);
+
+            // Debug output
+            _game.DrawTextScreen(200, 10, $"Depot: {unit.GetUnitType()}, canTrain({workerType})={canTrain}");
+
+            // Train worker for this race
+            var trainResult = unit.Train(workerType);
+
+            _game.DrawTextScreen(200, 22, $"Train result: {trainResult}");
+
+            if (trainResult)
+            {
+                _lastTrainCommandFrame[unitId] = currentFrame;
+                return true;
+            }
         }
 
         return false;
@@ -280,7 +321,8 @@ public class EconomyManager : IEconomyManager
         {
             target += baseInfo.OptimalWorkers;
         }
-        return Math.Min(target, BotConstants.TargetWorkerCount);
+        // Always return at least 16 even if base detection failed
+        return Math.Max(Math.Min(target, BotConstants.TargetWorkerCount), 16);
     }
 
     public void OnRefineryComplete(Unit refinery)
@@ -394,11 +436,27 @@ public class EconomyManager : IEconomyManager
     /// </summary>
     private void DrawDebug()
     {
-        if (_game == null) return;
+        if (_game == null || _self == null) return;
 
         var y = BotConstants.DebugTextY + (BotConstants.DebugTextLineHeight * 4);
 
-        _game.DrawTextScreen(BotConstants.DebugTextX, y, $"Workers: {TotalWorkerCount}/{CalculateTargetWorkerCount()}");
+        // Count resource depots and their status for debugging
+        var depotCount = 0;
+        var depotTraining = 0;
+        var depotCompleted = 0;
+        var depotType = "none";
+        foreach (var unit in _self.GetUnits())
+        {
+            if (unit.GetUnitType().IsResourceDepot())
+            {
+                depotCount++;
+                depotType = unit.GetUnitType().ToString();
+                if (unit.IsCompleted()) depotCompleted++;
+                if (unit.IsTraining()) depotTraining++;
+            }
+        }
+
+        _game.DrawTextScreen(BotConstants.DebugTextX, y, $"Workers: {TotalWorkerCount}/{CalculateTargetWorkerCount()}, Depot({depotType}): {depotCompleted}/{depotCount} (training:{depotTraining})");
         y += BotConstants.DebugTextLineHeight;
 
         foreach (var baseInfo in _bases)

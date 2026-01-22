@@ -18,6 +18,11 @@ public interface IBuildOrderManager : IManager
     GamePhase CurrentPhase { get; }
 
     /// <summary>
+    /// Sets the economy manager reference for requesting builders.
+    /// </summary>
+    void SetEconomyManager(IEconomyManager economyManager);
+
+    /// <summary>
     /// Sets the build order to execute.
     /// </summary>
     void SetBuildOrder(BuildOrder buildOrder);

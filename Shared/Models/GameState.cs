@@ -52,7 +52,8 @@ public class GameState
         FrameCount = game.GetFrameCount();
         Minerals = self.Minerals();
         Gas = self.Gas();
-        CurrentSupply = self.SupplyUsed();
-        MaxSupply = self.SupplyTotal();
+        // BWAPI returns supply in doubled units - divide by 2 for display
+        CurrentSupply = self.SupplyUsed() / 2;
+        MaxSupply = self.SupplyTotal() / 2;
     }
 }

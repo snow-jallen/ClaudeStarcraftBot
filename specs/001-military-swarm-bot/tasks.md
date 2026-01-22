@@ -121,22 +121,22 @@
 
 ### Tests for User Story 3
 
-- [ ] T043 [P] [US3] Create DefenseManagerTests.cs in Shared.Tests/Managers/
-- [ ] T044 [P] [US3] Create MapAnalyzerTests.cs in Shared.Tests/Helpers/
+- [x] T043 [P] [US3] Create DefenseManagerTests.cs in Shared.Tests/Managers/
+- [x] T044 [P] [US3] Create MapAnalyzerTests.cs in Shared.Tests/Helpers/
 
 ### Implementation for User Story 3
 
-- [ ] T045 [P] [US3] Create ChokePoint model in Shared/Models/ChokePoint.cs
-- [ ] T046 [US3] Create MapAnalyzer helper in Shared/Helpers/MapAnalyzer.cs with FindChokePoints()
-- [ ] T047 [US3] Implement simple choke detection in MapAnalyzer.cs using base positions
-- [ ] T048 [US3] Create IDefenseManager interface in Shared/Managers/IDefenseManager.cs per contracts
-- [ ] T049 [US3] Create DefenseManager class in Shared/Managers/DefenseManager.cs
-- [ ] T050 [US3] Implement AnalyzeMap() in DefenseManager.cs calling MapAnalyzer
-- [ ] T051 [US3] Implement AssignDefender() in DefenseManager.cs to move unit to choke
-- [ ] T052 [US3] Implement EngageThreats() in DefenseManager.cs to attack enemies at choke
-- [ ] T053 [US3] Implement Update() in DefenseManager.cs to maintain defensive positions
-- [ ] T054 [US3] Wire DefenseManager into MyStarcraftBot.cs OnStart() and OnFrame()
-- [ ] T055 [US3] Add debug drawing in DefenseManager.cs showing choke point positions
+- [x] T045 [P] [US3] Create ChokePoint model in Shared/Models/ChokePoint.cs
+- [x] T046 [US3] Create MapAnalyzer helper in Shared/Helpers/MapAnalyzer.cs with FindChokePoints()
+- [x] T047 [US3] Implement simple choke detection in MapAnalyzer.cs using base positions
+- [x] T048 [US3] Create IDefenseManager interface in Shared/Managers/IDefenseManager.cs per contracts
+- [x] T049 [US3] Create DefenseManager class in Shared/Managers/DefenseManager.cs
+- [x] T050 [US3] Implement AnalyzeMap() in DefenseManager.cs calling MapAnalyzer
+- [x] T051 [US3] Implement AssignDefender() in DefenseManager.cs to move unit to choke
+- [x] T052 [US3] Implement EngageThreats() in DefenseManager.cs to attack enemies at choke
+- [x] T053 [US3] Implement Update() in DefenseManager.cs to maintain defensive positions
+- [x] T054 [US3] Wire DefenseManager into MyStarcraftBot.cs OnStart() and OnFrame()
+- [x] T055 [US3] Add debug drawing in DefenseManager.cs showing choke point positions
 
 **Checkpoint**: Bot defends choke points and engages enemies automatically
 
@@ -150,24 +150,24 @@
 
 ### Tests for User Story 4
 
-- [ ] T056 [P] [US4] Create ArmyManagerTests.cs in Shared.Tests/Managers/
-- [ ] T057 [P] [US4] Add test: AddUnit_IncreasesArmySupply in ArmyManagerTests.cs
-- [ ] T058 [P] [US4] Add test: TryLaunchAttack_WhenBelowThreshold_ReturnsFalse in ArmyManagerTests.cs
+- [x] T056 [P] [US4] Create ArmyManagerTests.cs in Shared.Tests/Managers/
+- [x] T057 [P] [US4] Add test: AddUnit_IncreasesArmySupply in ArmyManagerTests.cs
+- [x] T058 [P] [US4] Add test: TryLaunchAttack_WhenBelowThreshold_ReturnsFalse in ArmyManagerTests.cs
 
 ### Implementation for User Story 4
 
-- [ ] T059 [P] [US4] Create ArmyGroup model in Shared/Models/ArmyGroup.cs with state, units, positions
-- [ ] T060 [US4] Create IArmyManager interface in Shared/Managers/IArmyManager.cs per contracts
-- [ ] T061 [US4] Create ArmyManager class in Shared/Managers/ArmyManager.cs
-- [ ] T062 [US4] Implement Initialize() in ArmyManager.cs with staging position calculation
-- [ ] T063 [US4] Implement AddUnit() in ArmyManager.cs to track military units
-- [ ] T064 [US4] Implement RemoveUnit() in ArmyManager.cs for destroyed units
-- [ ] T065 [US4] Implement SetStagingPosition() and staging logic in ArmyManager.cs
-- [ ] T066 [US4] Implement TryLaunchAttack() in ArmyManager.cs with threshold check
-- [ ] T067 [US4] Implement Update() in ArmyManager.cs to rally units to staging area
-- [ ] T068 [US4] Wire ArmyManager AddUnit into MyStarcraftBot.OnUnitComplete() for military units
-- [ ] T069 [US4] Wire ArmyManager RemoveUnit into MyStarcraftBot.OnUnitDestroy()
-- [ ] T070 [US4] Add debug drawing in ArmyManager.cs showing army supply and threshold
+- [x] T059 [P] [US4] Create ArmyGroup model in Shared/Models/ArmyGroup.cs with state, units, positions
+- [x] T060 [US4] Create IArmyManager interface in Shared/Managers/IArmyManager.cs per contracts
+- [x] T061 [US4] Create ArmyManager class in Shared/Managers/ArmyManager.cs
+- [x] T062 [US4] Implement Initialize() in ArmyManager.cs with staging position calculation
+- [x] T063 [US4] Implement AddUnit() in ArmyManager.cs to track military units
+- [x] T064 [US4] Implement RemoveUnit() in ArmyManager.cs for destroyed units
+- [x] T065 [US4] Implement SetStagingPosition() and staging logic in ArmyManager.cs
+- [x] T066 [US4] Implement TryLaunchAttack() in ArmyManager.cs with threshold check
+- [x] T067 [US4] Implement Update() in ArmyManager.cs to rally units to staging area
+- [x] T068 [US4] Wire ArmyManager AddUnit into MyStarcraftBot.OnUnitComplete() for military units
+- [x] T069 [US4] Wire ArmyManager RemoveUnit into MyStarcraftBot.OnUnitDestroy()
+- [x] T070 [US4] Add debug drawing in ArmyManager.cs showing army supply and threshold
 
 **Checkpoint**: Bot accumulates forces before attacking
 
@@ -181,12 +181,12 @@
 
 ### Implementation for User Story 5
 
-- [ ] T071 [US5] Implement CoordinateAttack() in ArmyManager.cs for unified army movement
-- [ ] T072 [US5] Implement FocusFire() in ArmyManager.cs targeting lowest HP enemy
-- [ ] T073 [US5] Implement attack state machine transitions in ArmyManager.cs (Staging → Attacking → Regrouping)
-- [ ] T074 [US5] Implement enemy base targeting in ArmyManager.cs using Game.GetStartLocations()
-- [ ] T075 [US5] Add army cohesion check in ArmyManager.cs to keep units together
-- [ ] T076 [US5] Add debug drawing for attack state and target in ArmyManager.cs
+- [x] T071 [US5] Implement CoordinateAttack() in ArmyManager.cs for unified army movement
+- [x] T072 [US5] Implement FocusFire() in ArmyManager.cs targeting lowest HP enemy
+- [x] T073 [US5] Implement attack state machine transitions in ArmyManager.cs (Staging → Attacking → Regrouping)
+- [x] T074 [US5] Implement enemy base targeting in ArmyManager.cs using Game.GetStartLocations()
+- [x] T075 [US5] Add army cohesion check in ArmyManager.cs to keep units together
+- [x] T076 [US5] Add debug drawing for attack state and target in ArmyManager.cs
 
 **Checkpoint**: Bot executes coordinated swarm attacks with focus fire
 
@@ -200,20 +200,20 @@
 
 ### Tests for User Story 6
 
-- [ ] T077 [P] [US6] Create UpgradeManagerTests.cs in Shared.Tests/Managers/
-- [ ] T078 [P] [US6] Add test: GetNextPriorityUpgrade_ReturnsWeaponsFirst in UpgradeManagerTests.cs
+- [x] T077 [P] [US6] Create UpgradeManagerTests.cs in Shared.Tests/Managers/
+- [x] T078 [P] [US6] Add test: GetNextPriorityUpgrade_ReturnsWeaponsFirst in UpgradeManagerTests.cs
 
 ### Implementation for User Story 6
 
-- [ ] T079 [P] [US6] Create UpgradeInfo model in Shared/Models/UpgradeInfo.cs
-- [ ] T080 [US6] Create IUpgradeManager interface in Shared/Managers/IUpgradeManager.cs per contracts
-- [ ] T081 [US6] Create UpgradeManager class in Shared/Managers/UpgradeManager.cs
-- [ ] T082 [US6] Implement SetPriorities() in UpgradeManager.cs with weapon > armor order
-- [ ] T083 [US6] Implement TryQueueUpgrade() in UpgradeManager.cs checking resources and prerequisites
-- [ ] T084 [US6] Implement GetNextPriorityUpgrade() in UpgradeManager.cs
-- [ ] T085 [US6] Implement Update() in UpgradeManager.cs to queue upgrades when affordable
-- [ ] T086 [US6] Wire UpgradeManager into MyStarcraftBot.cs OnStart() and OnFrame()
-- [ ] T087 [US6] Add debug drawing in UpgradeManager.cs showing current upgrade research
+- [x] T079 [P] [US6] Create UpgradeInfo model in Shared/Models/UpgradeInfo.cs
+- [x] T080 [US6] Create IUpgradeManager interface in Shared/Managers/IUpgradeManager.cs per contracts
+- [x] T081 [US6] Create UpgradeManager class in Shared/Managers/UpgradeManager.cs
+- [x] T082 [US6] Implement SetPriorities() in UpgradeManager.cs with weapon > armor order
+- [x] T083 [US6] Implement TryQueueUpgrade() in UpgradeManager.cs checking resources and prerequisites
+- [x] T084 [US6] Implement GetNextPriorityUpgrade() in UpgradeManager.cs
+- [x] T085 [US6] Implement Update() in UpgradeManager.cs to queue upgrades when affordable
+- [x] T086 [US6] Wire UpgradeManager into MyStarcraftBot.cs OnStart() and OnFrame()
+- [x] T087 [US6] Add debug drawing in UpgradeManager.cs showing current upgrade research
 
 **Checkpoint**: Bot researches upgrades according to priority
 
@@ -223,12 +223,12 @@
 
 **Purpose**: Final integration, cleanup, and validation
 
-- [ ] T088 [P] Add comprehensive debug HUD in MyStarcraftBot.OnFrame() consolidating all manager status
-- [ ] T089 [P] Add XML documentation comments to all public interfaces
-- [ ] T090 Run all unit tests and fix any failures: `dotnet test Shared.Tests`
+- [x] T088 [P] Add comprehensive debug HUD in MyStarcraftBot.OnFrame() consolidating all manager status
+- [x] T089 [P] Add XML documentation comments to all public interfaces
+- [x] T090 Run all unit tests and fix any failures: `dotnet test Shared.Tests`
 - [ ] T091 Manual integration test: Play full game against Easy AI and verify all user stories
 - [ ] T092 Manual integration test: Verify bot defeats default AI within 15 minutes (SC-005)
-- [ ] T093 Code cleanup: Remove unused code, ensure consistent formatting with `dotnet format`
+- [x] T093 Code cleanup: Remove unused code, ensure consistent formatting with `dotnet format`
 - [ ] T094 Verify quickstart.md instructions work for new setup
 
 ---

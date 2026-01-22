@@ -61,8 +61,21 @@ public class MyStarcraftBot : DefaultBWListener
         // Enable human control for debugging
         Game.EnableFlag(Flag.UserInput);
 
-        // Initialize managers (they will be created in later phases)
+        // Create and initialize managers
+        CreateManagers();
         InitializeManagers();
+    }
+
+    /// <summary>
+    /// Creates all manager instances.
+    /// </summary>
+    private void CreateManagers()
+    {
+        _economyManager = new EconomyManager();
+        _buildOrderManager = new BuildOrderManager();
+        _defenseManager = new DefenseManager();
+        _armyManager = new ArmyManager();
+        _upgradeManager = new UpgradeManager();
     }
 
     /// <summary>
@@ -78,8 +91,17 @@ public class MyStarcraftBot : DefaultBWListener
         _armyManager?.Initialize(Game);
         _upgradeManager?.Initialize(Game);
 
+        // Wire up cross-manager dependencies
+        if (_economyManager != null)
+        {
+            _buildOrderManager?.SetEconomyManager(_economyManager);
+        }
+
         // Analyze map for defense positions
         _defenseManager?.AnalyzeMap();
+
+        // Set up build order (2 Rax Pressure - more aggressive, better for survival)
+        _buildOrderManager?.SetBuildOrder(Strategies.TerranBuildOrders.TwoRaxPressure);
     }
 
     public override void OnEnd(bool isWinner)
@@ -143,7 +165,20 @@ public class MyStarcraftBot : DefaultBWListener
         }
         else if (unit.IsMilitaryUnit())
         {
-            _armyManager?.AddUnit(unit);
+            // DEFENSE FIRST: Send units to choke point until we have enough defenders
+            // Only send excess units to the attack army
+            var defenderCount = _defenseManager?.DefenderCount ?? 0;
+
+            if (defenderCount < BotConstants.MinDefenders)
+            {
+                // Need more defenders at the choke point
+                _defenseManager?.AssignDefender(unit);
+            }
+            else
+            {
+                // Have enough defenders, add to attack army
+                _armyManager?.AddUnit(unit);
+            }
         }
         else if (unit.IsRefineryUnit())
         {

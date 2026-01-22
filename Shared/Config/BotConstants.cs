@@ -28,10 +28,13 @@ public static class BotConstants
 
     // Army constants
     /// <summary>Default supply threshold to launch attack</summary>
-    public const int DefaultAttackThreshold = 40;
+    public const int DefaultAttackThreshold = 20;
 
     /// <summary>Minimum supply for any attack wave</summary>
-    public const int MinAttackThreshold = 20;
+    public const int MinAttackThreshold = 12;
+
+    /// <summary>Minimum defenders to keep at choke point before building attack army</summary>
+    public const int MinDefenders = 8;
 
     /// <summary>Distance in pixels from base center for staging area</summary>
     public const int StagingDistance = 300;
